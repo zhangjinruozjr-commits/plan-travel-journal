@@ -1,17 +1,131 @@
-# 我的深度旅行手册
+<p align="center">
+  <img src="assets/stickers/forest-train.png" height="84" alt="森林列车">
+  <img src="assets/stickers/bubble-tea.png" height="74" alt="珍珠奶茶">
+  <img src="assets/stickers/camera.png" height="76" alt="相机">
+  <img src="assets/stickers/dolphin.png" height="84" alt="海豚">
+  <img src="assets/stickers/airplane.png" height="78" alt="飞机">
+</p>
 
-用于多日自由行的 Codex 技能。包括行程模板、票务和预算核对规则、18 枚透明贴纸、打印样式及 PDF 检查工具。
+# 我的深度旅行手册 · Plan Travel Journal
 
-## 使用
+**把收藏夹里的旅行灵感、陆续买好的车票和反复调整的路线，整理成一份出门能照着走的旅行手册。**
 
-将本仓库克隆或解压至 `~/.codex/skills/plan-travel-journal`，确保该目录直接包含 SKILL.md。在新对话里输入：
+这是一个为多日自由行设计的 **Codex Skill**。从第一次挑景点，到出发前改签一班车，再到给朋友做一份删去私人信息的 PDF，都可以围绕同一份 Markdown 主稿继续做。适用于不同目的地，内附一套台湾旅行主题的贴纸。
 
-> 用 $plan-travel-journal 做一份关西七日自由行计划。先核对已订交通，按街区安排餐食和拍摄机位，只改 MD。
+[快速安装](#快速安装) · [实际示例](#改一班车会影响什么) · [可直接复制的提示词](#可直接复制的提示词) · [行程模板](assets/itinerary.md) · [手册排版](references/print.md)
 
-> 用 $plan-travel-journal 将已确认的行程制作成贴纸封面的 PDF，保留正文和导航链接。
+## 能帮你做什么
 
-[规划方法](SKILL.md) · [行程模板](assets/itinerary.md) · [排版规范](references/print.md)
+| 旅行中常见的问题 | Skill 会怎样处理 | 你会得到什么 |
+|---|---|---|
+| 收藏了几十个地方，怎么取舍？ | 区分必去、备选与明确放弃的地点，按街区和开放日串联，比较绕路成本与错过的体验 | 有理由的路线选择和每日总览 |
+| 酒店、车票已经订好，还能加景点吗？ | 先锁定不可移动的预约，从下一班车倒推最晚离开时间，计入寄存、换乘、排队和步行 | 分时段的逐日计划，以及几点必须走 |
+| 车票付了钱，为什么还有待办？ | 分开记录预订、付款、取票和成团，区别定班票与当日有效票 | 按截止日期和影响排序的待办，附办理入口与所需证件 |
+| 下雨、停航或步道施工怎么办？ | 优先核对官方通告和实际入口，写清切换条件、绕行顺序及先舍弃哪一站 | 能在现场直接采用的备选路线 |
+| 进了博物馆只会拍照怎么办？ | 从看得见的造型、材质和画面细节解释历史，区分确认在展、馆藏和代表作 | 穿插在当天行程中的景点与展品讲解 |
+| 想复刻一张街景照片 | 根据参考图拆解朝向、站位、光线、焦段与构图，优先选择安全的拍摄位置 | 顺路的拍照机位和导航链接 |
+| 美食太多吃不下，怎么选？ | 给每餐安排首选和顺路替代，把饮料、甜品也计入食量与预算 | 随行餐单、当地特色推荐和购物清单 |
+| 改签后费用越算越高？ | 拆分原票、退款到账、新票和待付，排除套票与交通卡重复计费 | 分币种的实际净支出、待付金额和预计净成本 |
+| 想把攻略分享给朋友 | 从脱敏内容另行导出，检查文字、图片、二维码、链接和文件元数据 | 保留私用原件的分享版手册 |
 
-## PDF 检查
+## 改一班车，会影响什么？
 
-安装 Python 依赖 `pypdfium2` 和 `Pillow`，运行 `python scripts/check_pdf.py guide.pdf previews` 生成逐页预览。仅修改排版时可加 `--baseline original.pdf` 对比封面之外的文字和网址。输出目录需为新目录。请在本地保存含个人信息的行程与预览。
+假设你已经排好一日游，后来收到新的购票信息。以下时间仅用于演示。
+
+> 去程从 07:45 改到 08:20，已付款。返程想坐 17:40 那班，还没买到票。下午想保留骑行，只更新 MD。
+
+| 会检查的地方 | 更新方式 |
+|---|---|
+| 每日总览与交通表 | 统一改成 08:20，按新班次核实抵达时间，清除旧的出发提醒 |
+| 上午安排 | 重新计算可游览时间，核对后续船班，优先调整可选停留 |
+| 下午骑行 | 从返程候车时间倒推还车和折返时间，必要时缩短骑行路段 |
+| 返程与应急 | 17:40 标为目标班次，注明尚未购票，核对现场排队规则和替代交通 |
+| 费用与待办 | 已付去程只记一次，返程仍列待付。保留现有 PDF，等确认后再出书 |
+
+## 旅行手册长什么样
+
+**翻开先看全程，出门只看当天。** 首页放一张每日总览，后接可跨页的详细时间表。每天先提示最重要的截止时间，再把交通、实拍、景点解读、餐食和导航放到对应时段。
+
+- **封面**　暖米色纸张、墨绿色标题、陶红色强调，搭配静态路线示意、纪念车票、邮戳和全贴纸构图。
+- **内页**　实景与插画分开。单图、双图、三图和商品图各有统一图框。文物、站牌和包装尽量完整显示。
+- **装饰**　按行程挑选贴纸，错落放在页边、留白和照片边角。靠近正文时降低不透明度，避开导航、二维码和关键细节。
+- **交付**　按需维护 Markdown、制作可打印 HTML 和 PDF，或单独生成分享版。只讨论方案时可以完全不改文件。
+
+<p align="center">
+  <img src="assets/stickers/taipei101.png" height="100" alt="台北 101">
+  <img src="assets/stickers/taipei-palace.png" height="80" alt="台北故宫">
+  <img src="assets/stickers/jade-cabbage.png" height="82" alt="翠玉白菜">
+  <img src="assets/stickers/qingshui-cliff.png" height="88" alt="清水断崖">
+  <img src="assets/stickers/bike.png" height="74" alt="骑行">
+  <img src="assets/stickers/night-market.png" height="86" alt="夜市">
+</p>
+
+[浏览全部 18 枚透明贴纸](assets/stickers) · [查看打印样式](assets/journal.css)
+
+## 快速安装
+
+**方式一 · 下载 ZIP**
+
+在 GitHub 点击 **Code → Download ZIP**，解压后将含有 `SKILL.md` 的目录改名为 `plan-travel-journal`，放进个人 Codex 技能目录。注意避免多套一层文件夹。
+
+- Windows 默认位置为 `%USERPROFILE%\.codex\skills\plan-travel-journal\SKILL.md`
+- macOS / Linux 默认位置为 `~/.codex/skills/plan-travel-journal/SKILL.md`
+- 自定义了 `CODEX_HOME` 时，使用该目录下的 `skills` 文件夹。
+
+**方式二 · Git 克隆**
+
+在尚未安装同名技能时执行，适用于使用默认目录的 PowerShell、bash 或 zsh。
+
+```sh
+git clone https://github.com/zhangjinruozjr-commits/plan-travel-journal.git "$HOME/.codex/skills/plan-travel-journal"
+```
+
+安装后打开新的 Codex 对话，输入 `$plan-travel-journal` 和你的需求。第一次可以只提供目的地、可用日期、已订项目、最期待的体验和明确不想去的地方。
+
+## 可直接复制的提示词
+
+### 先看方案，再决定
+
+> 用 $plan-travel-journal 规划关西七天六晚自由行。我喜欢历史街区、当地甜品和铁路，步行体力很好。比较京都多住一晚和大阪多住一晚的得失，列出早起日期及原因。先不创建文件。
+
+### 从收藏和订单开始做主稿
+
+> 用 $plan-travel-journal 读取我提供的订单截图和收藏笔记。先锁定已付交通、酒店与预约，再按街区安排路线。每顿饭给一个首选和两个备选，奶茶和甜点也算进去。写入 MD，待办直接在对话里列出。
+
+### 把景点讲透
+
+> 用 $plan-travel-journal 扩写第二天的博物馆。按我到访当天的展览信息，选出值得细看的作品，告诉我站在哪里、先看什么、为什么重要。馆藏和确认在展分开写，无法核实的明确标注。
+
+### 出发前检查和成书
+
+> 用 $plan-travel-journal 检查最新主稿里的换乘、休馆日、步道施工和已购票状态。确认后制作全贴纸封面的 PDF，逐页检查图文和链接。再单独做一份给朋友的脱敏版，不覆盖我的私用文件。
+
+## 需要哪些工具
+
+| 使用场景 | 所需条件 |
+|---|---|
+| 讨论路线、整理订单、维护 MD | 能加载本技能的 Codex 环境，以及用户提供的资料 |
+| 查询实时班次、展期和社媒体验 | 可用的联网检索能力或用户提供的链接、截图、公告。登录受限的收藏可能需要补充材料 |
+| 制作图文手册 | 可用的照片与中文字体，以及 HTML 打印环境，例如 Playwright 和 Chromium。可配合 travel-guidebook、deep-travel-guide 使用 |
+| 生成逐页预览、核对文字和链接 | Python、pypdfium2、Pillow，详见下方命令 |
+
+本仓库提供工作流程、模板、素材和检查脚本。实际规划和排版由 Codex 结合当前资料执行。购票、退改、联系商家或发布文件需另行授权。旅行前请复查运营方最新信息。
+
+### PDF 检查工具
+
+在仓库根目录执行。每次选择尚不存在的预览目录。
+
+```sh
+python -m pip install pypdfium2 Pillow
+python scripts/check_pdf.py guide.pdf previews --scale 2
+```
+
+如果只调整设计，正文和页序应保持一致，可与旧版对照。
+
+```sh
+python scripts/check_pdf.py redesigned.pdf review --baseline original.pdf
+```
+
+脚本会渲染每一页、统计网址链接并提示疑似空白页。对照模式先核对页数，再逐页比较封面以外的文字（忽略空白）和网址目标。它不会测试网站能否访问，也不能判断照片是否对应景点、文字是否被遮挡或隐私是否删干净。这些项目需要查看实际页面。
+
+**隐私提示**　请将真实订单、证件、私人行程和预览图保存在仓库之外。公开分享前，检查截图中的姓名、票号、座位、住宿定位及带有个人令牌的链接。
