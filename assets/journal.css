@@ -1,0 +1,21 @@
+@page{size:A4;margin:16mm 15mm}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4eb;color:#302e29;font:11pt/1.65 "Noto Sans SC","Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+h1,h2,h3{font-family:"Noto Serif SC",SimSun,serif;color:#213e38;break-after:avoid}
+h2{border-bottom:1px solid #c9c4b2;padding-bottom:6px}
+h3,a{color:#a4442c}a{text-decoration:underline;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:10pt}
+thead{display:table-header-group;background:#dce7e5}
+tr,figure,.photos{break-inside:avoid}
+td,th{text-align:left;vertical-align:top;padding:6px;border-bottom:1px solid #d8d4c9}
+tbody tr:nth-child(even){background:#eeece2}
+.time{white-space:nowrap;font-weight:600;color:#265863}
+.photos{display:flex;gap:6mm;justify-content:center;align-items:center;margin:4mm auto}
+.photos img{width:92mm;height:54mm;object-fit:cover;background:#eee9dc}
+.photos.pair img{width:81mm;height:41mm}
+.photos.trio img{width:53mm;height:39mm}
+.photos.goods img{width:34mm;height:34mm}
+.photos img.whole,.photos.goods img{object-fit:contain}
+.scene{position:relative;isolation:isolate}
+.sticker{position:absolute;width:var(--size,31mm);left:var(--x);top:var(--y);transform:rotate(var(--tilt,0deg));pointer-events:none}
+.sticker.faint{opacity:.09}
