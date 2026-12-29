@@ -1,4 +1,4 @@
 interface:
   display_name: "我的深度旅行手册"
   short_description: "按个人偏好规划自由行，核对票务与预算，制作全贴纸封面的旅行手册"
-  default_prompt: "请用 $plan-travel-journal 按我的旅行偏好规划这次自由行，先整理已确认事项和逐日路线。"
+  default_prompt: "请用 $plan-travel-journal 制作深度图文旅行手册，完成逐日路线、逐景点讲解、逐馆藏品细读、实拍配图及覆盖检查。"
