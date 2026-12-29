@@ -10,7 +10,7 @@
 
 **V2 · 做一份能带进博物馆的旅行手册。** 规划每天怎么走，也写清每一站看什么、每件作品怎么欣赏。完整 Markdown 主稿默认就有逐站讲解、重点藏品细读和离线配图。
 
-这是一个为多日自由行设计的 **Codex Skill**。从第一次挑景点，到出发前改签一班车，再到给朋友做一份删去私人信息的 PDF，都可以围绕同一份 Markdown 主稿继续做。适用于不同目的地，内附一套台湾旅行主题的贴纸。
+这是一个为多日自由行设计的 **Codex Skill**。从第一次挑景点，到出发前改签一班车，再到给朋友做一份删去私人信息的 PDF，都可以围绕同一份 Markdown 主稿继续做。每趟旅行都可以按目的地重新画一套贴纸，也可以单独调用技能制作透明 PNG。
 
 [手册预览](#台湾九日旅行手册预览) · [快速安装](#快速安装) · [实际示例](#改一班车会影响什么) · [可直接复制的提示词](#可直接复制的提示词) · [行程模板](assets/itinerary.md) · [手册排版](references/print.md)
 
@@ -99,7 +99,21 @@
   <img src="assets/stickers/night-market.png" height="86" alt="夜市">
 </p>
 
-[浏览全部 18 枚透明贴纸](assets/stickers) · [查看打印样式](assets/journal.css)
+### 为每趟旅行画新贴纸
+
+内置的 18 枚台湾贴纸是风格样例。新目的地从实际行程重新选题，数量、题材和画风都可调整。默认沿用套色版画、粗墨线和象牙白模切边。可使用图像生成工具绘制，或用原创 SVG 路径手绘。实拍与藏品图仍需单独核实。
+
+> 用 $plan-travel-journal 为巴黎、巴塞罗那和威尼斯各画一组旅行贴纸。按我的路线选地标、食物和交通，统一画风，每枚都要全新绘制，输出独立透明 PNG。只做贴纸，不改行程。
+
+单张图可检查透明度、边缘和印刷清晰度。若一张透明拼版上有多枚贴纸，工具会沿网格附近的透明缝隙拆分。它负责整理图像，绘制步骤由 Codex 按制作流程完成。
+
+```sh
+python -m pip install Pillow
+python scripts/sticker_sheet.py venice.png --width-mm 35
+python scripts/sticker_sheet.py sheet.png --grid 2x2 --out split --names pyramid gondola tram pastry
+```
+
+[原创绘制流程与提示词](references/stickers.md) · [浏览台湾贴纸样例](assets/stickers) · [查看打印样式](assets/journal.css)
 
 ## 快速安装
 
